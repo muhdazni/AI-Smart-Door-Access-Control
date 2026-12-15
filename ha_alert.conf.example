@@ -1,0 +1,2 @@
+HA_WEBHOOK_URL=http://<HOME_ASSISTANT_IP>:8123/api/webhook/<your_alert_webhook_id>
+HA_HEALTH_URL=http://<HOME_ASSISTANT_IP>:8123/api/webhook/<your_health_webhook_id>

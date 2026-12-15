@@ -1,0 +1,22 @@
+[Unit]
+Description=Face recognition door (door_system.py)
+After=network.target pigpiod.service door-relay.service
+Wants=pigpiod.service door-relay.service
+
+[Service]
+Type=simple
+User=namiee
+WorkingDirectory=/home/namiee/facial_recognition
+ExecStartPre=/usr/bin/pigs w 18 0
+ExecStartPre=-/usr/bin/pigs w 27 0
+ExecStart=/bin/bash -c 'exec /home/namiee/face-env/bin/python3 -u door_system.py > face.log 2>&1'
+# SIGINT so the script's finally block runs (relay off, OLED "System Stopped")
+KillSignal=SIGINT
+TimeoutStopSec=10
+ExecStopPost=/usr/bin/pigs w 18 0
+ExecStopPost=-/usr/bin/pigs w 27 0
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

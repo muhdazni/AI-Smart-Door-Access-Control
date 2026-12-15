@@ -1,0 +1,12 @@
+# personal / biometric data
+dataset/
+encodings.pickle
+
+# secrets
+ha_alert.conf
+
+# runtime output
+clips/
+intruders/
+*.log
+__pycache__/

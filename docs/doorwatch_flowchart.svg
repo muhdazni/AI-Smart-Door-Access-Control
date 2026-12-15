@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1000" width="1200" height="1000" font-family="Arial, Helvetica, sans-serif">
+<defs>
+  <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M0 0 L10 5 L0 10 Z" fill="#333"/>
+  </marker>
+</defs>
+<style>
+  .term{fill:#e8f1fb;stroke:#2b6cb0;stroke-width:2}
+  .proc{fill:#fff;stroke:#333;stroke-width:1.8}
+  .dec{fill:#fff8e1;stroke:#b7791f;stroke-width:1.8}
+  .ok{fill:#e6f6ea;stroke:#2f855a;stroke-width:2}
+  .bad{fill:#fdecec;stroke:#c53030;stroke-width:1.8}
+  .ln{stroke:#333;stroke-width:1.8;fill:none;marker-end:url(#a)}
+  .lp{stroke:#333;stroke-width:1.8;fill:none}
+  .t{font-size:14px;fill:#111;text-anchor:middle}
+  .ts{font-size:12px;fill:#333;text-anchor:middle}
+  .yn{font-size:13px;font-weight:bold}
+  .y{fill:#2f855a}.n{fill:#c53030}
+</style>
+<rect width="1200" height="1000" fill="#fff"/>
+<text x="30" y="40" font-size="22" font-weight="bold" fill="#111">DoorWatch – How the door system works</text>
+<text x="30" y="62" font-size="13" fill="#333">Face recognition door lock · Raspberry Pi 4</text>
+
+<!-- Start -->
+<rect x="530" y="80" width="140" height="44" rx="22" class="term"/>
+<text x="600" y="107" class="t" font-weight="bold">START</text>
+<path d="M600 124 V160" class="ln"/>
+
+<!-- Wait for input -->
+<rect x="440" y="165" width="320" height="56" rx="6" class="proc"/>
+<text x="600" y="189" class="t" font-weight="bold">Wait for input</text>
+<text x="600" y="208" class="ts">OLED: "Scan Face or Enter PIN"</text>
+<path d="M600 221 V246" class="ln"/>
+
+<!-- Which input -->
+<path d="M600 250 L700 287 L600 324 L500 287 Z" class="dec"/>
+<text x="600" y="292" class="t">Which input?</text>
+<path d="M500 287 H300 V346" class="ln"/>
+<text x="400" y="280" class="ts">Face</text>
+<path d="M600 324 V346" class="ln"/>
+<text x="584" y="340" class="ts" text-anchor="end">PIN</text>
+<path d="M700 287 H1000 V356" class="ln"/>
+<text x="850" y="280" class="ts">Exit button</text>
+
+<!-- FACE: recognised? -->
+<path d="M300 350 L405 390 L300 430 L195 390 Z" class="dec"/>
+<text x="300" y="386" class="t">Face recognised?</text>
+<text x="300" y="403" class="ts">(registered user)</text>
+<path d="M195 390 H184" class="ln"/>
+<text x="190" y="378" class="yn n">No</text>
+<path d="M300 430 V496" class="ln"/>
+<text x="310" y="470" class="yn y">Yes</text>
+
+<rect x="30" y="358" width="150" height="66" rx="6" class="bad"/>
+<text x="105" y="381" class="t">Unknown visitor</text>
+<text x="105" y="398" class="ts">stays &gt; 3 s →</text>
+<text x="105" y="414" class="ts">buzzer ×3 + alert</text>
+
+<!-- FACE: blink + anti-spoof -->
+<path d="M300 500 L405 540 L300 580 L195 540 Z" class="dec"/>
+<text x="300" y="536" class="t">Blink + anti-spoof</text>
+<text x="300" y="553" class="t">passed?</text>
+<path d="M195 540 H184" class="ln"/>
+<text x="190" y="528" class="yn n">No</text>
+<path d="M300 580 V700 H416" class="ln"/>
+<text x="310" y="620" class="yn y">Yes</text>
+
+<rect x="30" y="508" width="150" height="66" rx="6" class="bad"/>
+<text x="105" y="531" class="t">Spoof blocked</text>
+<text x="105" y="548" class="ts">(photo / screen) →</text>
+<text x="105" y="564" class="ts">buzzer 2 s + alert</text>
+
+<!-- left loop back to wait -->
+<path d="M30 391 H14" class="lp"/>
+<path d="M30 541 H14 V193 H436" class="ln"/>
+<circle cx="14" cy="391" r="4" fill="#333"/>
+
+<!-- PIN correct? -->
+<path d="M600 350 L690 390 L600 430 L510 390 Z" class="dec"/>
+<text x="600" y="395" class="t">PIN correct?</text>
+<path d="M690 390 H711" class="ln"/>
+<text x="692" y="378" class="yn n">No</text>
+<path d="M600 430 V666" class="ln"/>
+<text x="612" y="470" class="yn y" text-anchor="start">Yes</text>
+
+<rect x="715" y="358" width="170" height="66" rx="6" class="bad"/>
+<text x="800" y="381" class="t">Wrong PIN</text>
+<text x="800" y="398" class="ts">"N tries left"</text>
+<text x="800" y="414" class="ts">3× → lock 30 s + alert</text>
+
+<!-- Exit button -->
+<rect x="915" y="360" width="170" height="60" rx="6" class="proc"/>
+<text x="1000" y="386" class="t">Exit button pressed</text>
+<text x="1000" y="404" class="ts">(from inside)</text>
+<path d="M1000 420 V700 H784" class="ln"/>
+
+<!-- right loop back to wait -->
+<path d="M800 358 V240 H1180" class="lp"/>
+<circle cx="1180" cy="240" r="4" fill="#333"/>
+
+<!-- UNLOCK -->
+<rect x="420" y="670" width="360" height="60" rx="6" class="ok"/>
+<text x="600" y="695" class="t" font-weight="bold">UNLOCK DOOR</text>
+<text x="600" y="714" class="ts">relay ON → solenoid opens for 5 s · OLED "Welcome Home"</text>
+<path d="M600 730 V776" class="ln"/>
+
+<!-- Lock + log -->
+<rect x="420" y="780" width="360" height="56" rx="6" class="proc"/>
+<text x="600" y="804" class="t">Lock again</text>
+<text x="600" y="823" class="ts">log the unlock in Home Assistant (who · face / PIN / button)</text>
+<path d="M780 808 H1180 V193 H764" class="ln"/>
+
+<!-- Alert note -->
+<rect x="30" y="880" width="1140" height="84" rx="8" fill="#f7f7f7" stroke="#999" stroke-dasharray="6 4"/>
+<text x="50" y="906" font-size="14" font-weight="bold" fill="#c53030">Every alert (red boxes) does 3 things:</text>
+<text x="50" y="930" font-size="13" fill="#222">1. iPhone notification with a photo   ·   2. snapshot saved in Door Watch   ·   3. 15 s video clip saved in Door Watch</text>
+<text x="50" y="952" font-size="13" fill="#222">The Pi 4 also sends a heartbeat to Home Assistant every minute → "Door system offline" alert if it stops.</text>
+
+<!-- legend -->
+<rect x="895" y="74" width="265" height="104" rx="6" fill="#fff" stroke="#bbb"/>
+<rect x="920" y="92" width="40" height="18" rx="9" class="term"/><text x="970" y="106" font-size="12" fill="#222">Start</text>
+<rect x="920" y="118" width="40" height="18" class="proc"/><text x="970" y="132" font-size="12" fill="#222">Process / step</text>
+<path d="M940 144 L960 153 L940 162 L920 153 Z" class="dec"/><text x="970" y="158" font-size="12" fill="#222">Decision</text>
+<rect x="1060" y="92" width="40" height="18" class="ok"/><text x="1108" y="106" font-size="12" fill="#222">Unlock</text>
+<rect x="1060" y="118" width="40" height="18" class="bad"/><text x="1108" y="132" font-size="12" fill="#222">Alert</text>
+</svg>

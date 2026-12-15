@@ -1,0 +1,273 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1060" width="1600" height="1060" font-family="Arial, Helvetica, sans-serif">
+<style>
+  .box{fill:#fff;stroke:#222;stroke-width:1.6}
+  .pi{fill:#f3f8f1;stroke:#222;stroke-width:2}
+  .t{font-size:13px;fill:#111}
+  .ts{font-size:11px;fill:#333}
+  .tb{font-size:15px;font-weight:bold;fill:#111}
+  .pl{font-size:11px;fill:#222}
+  .used{font-weight:bold}
+  .w12{stroke:#8b0000;stroke-width:2.6;fill:none}
+  .w5{stroke:#e31a1c;stroke-width:2.2;fill:none}
+  .w33{stroke:#ff7f0e;stroke-width:2.2;fill:none}
+  .gnd{stroke:#222;stroke-width:2.2;fill:none}
+  .i2c{stroke:#1f77b4;stroke-width:2.2;fill:none}
+  .sig{stroke:#2ca02c;stroke-width:2.2;fill:none}
+  .usb{stroke:#7b3fa0;stroke-width:4;fill:none}
+  .csi{stroke:#b8860b;stroke-width:7;fill:none;stroke-opacity:.75}
+  .net{stroke:#555;stroke-width:1.6;fill:none;stroke-dasharray:7 5}
+  .sym{stroke:#222;stroke-width:1.6;fill:none}
+  .dot{fill:#222}
+  .pin{fill:#fff;stroke:#222;stroke-width:1.2}
+  .pinu{fill:#2ca02c;stroke:#222;stroke-width:1.2}
+</style>
+<rect width="1600" height="1060" fill="#fff"/>
+
+<!-- ===== TITLE ===== -->
+<text x="30" y="40" font-size="22" font-weight="bold" fill="#111">DoorWatch – Face Recognition Door Lock &amp; Smart Home</text>
+<text x="30" y="62" class="t">Schematic diagram · Pi 4 door unit + ESP32 sensors</text>
+
+<!-- ===== HOME ASSISTANT (network) ===== -->
+<rect x="680" y="18" width="300" height="52" rx="6" class="box" stroke-dasharray="6 4"/>
+<text x="830" y="40" class="tb" text-anchor="middle">Raspberry Pi 5 · Home Assistant</text>
+<text x="830" y="58" class="ts" text-anchor="middle">dashboard · notifications · Door Watch media</text>
+<path d="M750 70 V110" class="net"/>
+<text x="760" y="94" class="ts">WiFi + Tailscale (stream :8080, webhooks)</text>
+<path d="M980 44 H1588 V835 H1520" class="net"/>
+<text x="1580" y="826" class="ts" text-anchor="end">WiFi · ESPHome</text>
+
+<!-- ===== RASPBERRY PI 4 ===== -->
+<rect x="600" y="110" width="300" height="680" rx="8" class="pi"/>
+<text x="750" y="134" class="tb" text-anchor="middle">RASPBERRY PI 4 MODEL B (4GB)</text>
+<text x="750" y="151" class="ts" text-anchor="middle">40-pin GPIO header (BCM)</text>
+<g class="pl">
+  <!-- left = odd pins, right = even pins; y = 170 + k*30 -->
+  <circle cx="600" cy="170" r="5" class="pinu"/><text x="610" y="174" class="used">(1) 3V3</text>
+  <circle cx="900" cy="170" r="5" class="pin"/><text x="890" y="174" text-anchor="end">5V (2)</text>
+  <circle cx="600" cy="200" r="5" class="pinu"/><text x="610" y="204" class="used">(3) GPIO2 SDA</text>
+  <circle cx="900" cy="200" r="5" class="pinu"/><text x="890" y="204" text-anchor="end" class="used">5V (4)</text>
+  <circle cx="600" cy="230" r="5" class="pinu"/><text x="610" y="234" class="used">(5) GPIO3 SCL</text>
+  <circle cx="900" cy="230" r="5" class="pinu"/><text x="890" y="234" text-anchor="end" class="used">GND (6)</text>
+  <circle cx="600" cy="260" r="5" class="pin"/><text x="610" y="264">(7) GPIO4</text>
+  <circle cx="900" cy="260" r="5" class="pin"/><text x="890" y="264" text-anchor="end">GPIO14 TXD (8)</text>
+  <circle cx="600" cy="290" r="5" class="pinu"/><text x="610" y="294" class="used">(9) GND</text>
+  <circle cx="900" cy="290" r="5" class="pin"/><text x="890" y="294" text-anchor="end">GPIO15 RXD (10)</text>
+  <circle cx="600" cy="320" r="5" class="pinu"/><text x="610" y="324" class="used">(11) GPIO17</text>
+  <circle cx="900" cy="320" r="5" class="pinu"/><text x="890" y="324" text-anchor="end" class="used">GPIO18 (12)</text>
+  <circle cx="600" cy="350" r="5" class="pinu"/><text x="610" y="354" class="used">(13) GPIO27</text>
+  <circle cx="900" cy="350" r="5" class="pinu"/><text x="890" y="354" text-anchor="end" class="used">GND (14)</text>
+  <circle cx="600" cy="380" r="5" class="pin"/><text x="610" y="384">(15) GPIO22</text>
+  <circle cx="900" cy="380" r="5" class="pin"/><text x="890" y="384" text-anchor="end">GPIO23 (16)</text>
+  <circle cx="600" cy="410" r="5" class="pin"/><text x="610" y="414">(17) 3V3</text>
+  <circle cx="900" cy="410" r="5" class="pin"/><text x="890" y="414" text-anchor="end">GPIO24 (18)</text>
+  <circle cx="600" cy="440" r="5" class="pin"/><text x="610" y="444">(19) GPIO10</text>
+  <circle cx="900" cy="440" r="5" class="pinu"/><text x="890" y="444" text-anchor="end" class="used">GND (20)</text>
+  <circle cx="600" cy="470" r="5" class="pin"/><text x="610" y="474">(21) GPIO9</text>
+  <circle cx="900" cy="470" r="5" class="pin"/><text x="890" y="474" text-anchor="end">GPIO25 (22)</text>
+  <circle cx="600" cy="500" r="5" class="pin"/><text x="610" y="504">(23) GPIO11</text>
+  <circle cx="900" cy="500" r="5" class="pin"/><text x="890" y="504" text-anchor="end">GPIO8 (24)</text>
+  <circle cx="600" cy="530" r="5" class="pin"/><text x="610" y="534">(25) GND</text>
+  <circle cx="900" cy="530" r="5" class="pin"/><text x="890" y="534" text-anchor="end">GPIO7 (26)</text>
+  <circle cx="600" cy="560" r="5" class="pin"/><text x="610" y="564">(27) ID_SD</text>
+  <circle cx="900" cy="560" r="5" class="pin"/><text x="890" y="564" text-anchor="end">ID_SC (28)</text>
+  <circle cx="600" cy="590" r="5" class="pin"/><text x="610" y="594">(29) GPIO5</text>
+  <circle cx="900" cy="590" r="5" class="pin"/><text x="890" y="594" text-anchor="end">GND (30)</text>
+  <circle cx="600" cy="620" r="5" class="pin"/><text x="610" y="624">(31) GPIO6</text>
+  <circle cx="900" cy="620" r="5" class="pin"/><text x="890" y="624" text-anchor="end">GPIO12 (32)</text>
+  <circle cx="600" cy="650" r="5" class="pin"/><text x="610" y="654">(33) GPIO13</text>
+  <circle cx="900" cy="650" r="5" class="pin"/><text x="890" y="654" text-anchor="end">GND (34)</text>
+  <circle cx="600" cy="680" r="5" class="pin"/><text x="610" y="684">(35) GPIO19</text>
+  <circle cx="900" cy="680" r="5" class="pin"/><text x="890" y="684" text-anchor="end">GPIO16 (36)</text>
+  <circle cx="600" cy="710" r="5" class="pin"/><text x="610" y="714">(37) GPIO26</text>
+  <circle cx="900" cy="710" r="5" class="pin"/><text x="890" y="714" text-anchor="end">GPIO20 (38)</text>
+  <circle cx="600" cy="740" r="5" class="pin"/><text x="610" y="744">(39) GND</text>
+  <circle cx="900" cy="740" r="5" class="pin"/><text x="890" y="744" text-anchor="end">GPIO21 (40)</text>
+</g>
+<!-- Pi ports (bottom edge) -->
+<rect x="640" y="772" width="44" height="18" class="box"/><text x="662" y="785" class="ts" text-anchor="middle">CSI</text>
+<rect x="718" y="772" width="44" height="18" class="box"/><text x="740" y="785" class="ts" text-anchor="middle">USB</text>
+<rect x="828" y="772" width="44" height="18" class="box"/><text x="850" y="785" class="ts" text-anchor="middle">USB-C</text>
+
+<!-- ===== OLED (I2C) ===== -->
+<rect x="250" y="140" width="190" height="162" rx="4" class="box"/>
+<text x="345" y="163" class="tb" text-anchor="middle">OLED 0.96"</text>
+<text x="330" y="179" class="ts" text-anchor="middle">SSD1306 · I2C 0x3C</text>
+<rect x="275" y="190" width="120" height="60" fill="#0d1b2a" stroke="#222"/>
+<text x="335" y="216" font-size="11" fill="#9fd3ff" text-anchor="middle">Scan Face</text>
+<text x="335" y="232" font-size="11" fill="#9fd3ff" text-anchor="middle">or Enter PIN</text>
+<text x="432" y="174" class="ts" text-anchor="end">VCC</text>
+<text x="432" y="204" class="ts" text-anchor="end">SDA</text>
+<text x="432" y="234" class="ts" text-anchor="end">SCL</text>
+<text x="432" y="294" class="ts" text-anchor="end">GND</text>
+<path d="M440 170 H595" class="w33"/>
+<path d="M440 200 H595" class="i2c"/>
+<path d="M440 230 H595" class="i2c"/>
+<path d="M440 290 H595" class="gnd"/>
+
+<!-- ===== EXIT BUTTON ===== -->
+<path d="M595 320 H470" class="sig"/>
+<circle cx="466" cy="320" r="3.5" class="sym"/><circle cx="414" cy="320" r="3.5" class="sym"/>
+<path d="M466 331 L414 331 M440 331 V342 M430 342 H450" class="sym"/>
+<path d="M410 320 H380 V338" class="gnd"/>
+<path d="M368 338 H392 M372 344 H388 M377 350 H383" class="sym"/>
+<text x="440" y="290" class="ts" text-anchor="middle" dy="-0">&#160;</text>
+<text x="300" y="316" class="t" text-anchor="end">Exit push button</text>
+<text x="300" y="331" class="ts" text-anchor="end">GPIO17 ↔ GND (internal pull-up)</text>
+
+<!-- ===== BUZZER ===== -->
+<path d="M595 350 H500 V400 H430" class="sig"/>
+<rect x="330" y="380" width="100" height="62" rx="4" class="box"/>
+<path d="M355 425 A18 18 0 0 1 391 425 Z" class="sym" fill="#eee"/>
+
+<text x="426" y="404" class="ts" text-anchor="end">+</text>
+<text x="426" y="432" class="ts" text-anchor="end">−</text>
+<path d="M430 428 H470 V455" class="gnd"/>
+<path d="M458 455 H482 M462 461 H478 M467 467 H473" class="sym"/>
+<text x="488" y="470" class="ts">GND (pin 14)</text>
+<text x="320" y="400" class="t" text-anchor="end">Active piezo buzzer</text>
+<text x="320" y="415" class="ts" text-anchor="end">GPIO27 · ~10 mA, no resistor</text>
+
+<!-- ===== CAMERA (CSI) ===== -->
+<path d="M662 790 V860 H440" class="csi"/>
+<rect x="240" y="828" width="200" height="66" rx="4" class="box"/>
+<circle cx="275" cy="861" r="18" class="sym" fill="#ddd"/><circle cx="275" cy="861" r="8" fill="#333"/>
+<text x="305" y="852" class="t">Raspberry Pi Camera</text>
+<text x="305" y="868" class="ts">CSI ribbon · picamera2</text>
+<text x="305" y="883" class="ts">960×720 @ ~15 FPS</text>
+
+<!-- ===== USB KEYPAD ===== -->
+<path d="M740 790 V930" class="usb"/>
+<rect x="640" y="930" width="200" height="66" rx="4" class="box"/>
+<g class="sym"><rect x="652" y="942" width="12" height="10"/><rect x="668" y="942" width="12" height="10"/><rect x="684" y="942" width="12" height="10"/>
+<rect x="652" y="956" width="12" height="10"/><rect x="668" y="956" width="12" height="10"/><rect x="684" y="956" width="12" height="10"/>
+<rect x="652" y="970" width="12" height="10"/><rect x="668" y="970" width="12" height="10"/><rect x="684" y="970" width="12" height="10"/></g>
+<text x="706" y="955" class="t">USB numeric keypad</text>
+<text x="706" y="971" class="ts">Konig CMP-KEYPAD12</text>
+<text x="706" y="986" class="ts">PIN entry</text>
+
+<!-- ===== PI POWER ===== -->
+<path d="M850 790 V930" class="w5"/>
+<rect x="860" y="930" width="190" height="66" rx="4" class="box"/>
+<text x="955" y="955" class="t" text-anchor="middle">5V 3A USB-C adapter</text>
+<text x="955" y="971" class="ts" text-anchor="middle">powers Raspberry Pi 4 only</text>
+<path d="M850 930 H860" class="w5"/>
+
+<!-- ===== FAN ===== -->
+<path d="M905 200 H1010" class="w5"/>
+<path d="M905 230 H1010" class="gnd"/>
+<rect x="1010" y="160" width="160" height="96" rx="4" class="box"/>
+<circle cx="1050" cy="208" r="26" class="sym"/>
+<path d="M1050 208 L1068 192 M1050 208 L1032 224 M1050 208 L1034 190 M1050 208 L1066 226" class="sym"/>
+<text x="1084" y="200" class="t">Cooling fan</text>
+<text x="1084" y="216" class="ts">5V (pin 4)</text>
+<text x="1084" y="231" class="ts">GND (pin 6)</text>
+
+<!-- ===== RELAY MODULE ===== -->
+<path d="M905 320 H1010" class="sig"/>
+<rect x="1010" y="280" width="170" height="140" rx="4" class="box"/>
+<text x="1095" y="300" class="t" text-anchor="middle">5V relay module (1-ch)</text>
+<text x="1022" y="324" class="ts">IN</text>
+<rect x="1040" y="318" width="26" height="46" class="sym"/><path d="M1040 330 L1066 352" class="sym"/>
+<path d="M1120 312 V330 L1140 350 M1120 360 V375" class="sym"/>
+<circle cx="1120" cy="312" r="2.5" class="dot"/><circle cx="1120" cy="360" r="2.5" class="dot"/>
+<text x="1172" y="314" class="ts" text-anchor="end">COM</text>
+<text x="1172" y="344" class="ts" text-anchor="end">NO</text>
+<text x="1172" y="374" class="ts" text-anchor="end">NC</text>
+<text x="1095" y="398" class="ts" text-anchor="middle">active HIGH (HIGH = unlock)</text>
+<text x="1040" y="414" class="ts" text-anchor="middle">VCC</text>
+<text x="1085" y="414" class="ts" text-anchor="middle">GND</text>
+<text x="958" y="314" class="ts" text-anchor="middle">GPIO18</text>
+
+<!-- ===== 12V ADAPTER ===== -->
+<rect x="1380" y="96" width="150" height="94" rx="4" class="box"/>
+<text x="1455" y="124" class="tb" text-anchor="middle">12V DC adapter</text>
+<text x="1455" y="142" class="ts" text-anchor="middle">solenoid + buck supply</text>
+<text x="1410" y="182" class="ts" text-anchor="middle">+12V</text>
+<text x="1500" y="182" class="ts" text-anchor="middle">GND</text>
+<!-- +12V rail -->
+<path d="M1410 190 V230 H1520 V560 H1480" class="w12"/>
+<path d="M1520 250 H1230 V312 H1180" class="w12"/>
+<circle cx="1520" cy="250" r="4" class="dot"/>
+<!-- 12V GND rail -->
+<path d="M1500 190 V210 H1570 V600 H1480" class="gnd"/>
+
+<!-- ===== SOLENOID + DIODE ===== -->
+<path d="M1180 342 H1300" class="w12"/>
+<rect x="1300" y="292" width="170" height="140" rx="4" class="box"/>
+<text x="1385" y="312" class="t" text-anchor="middle">12V solenoid door lock</text>
+<path d="M1330 330 V342 M1330 342 q10 6 0 12 q10 6 0 12 q10 6 0 12 q10 6 0 12 V410" class="sym"/>
+<text x="1318" y="338" class="ts" text-anchor="end">+</text>
+<text x="1318" y="418" class="ts" text-anchor="end">−</text>
+<!-- flyback diode, cathode to + -->
+<path d="M1330 330 H1400 V355 M1330 410 H1400 V385" class="sym"/>
+<path d="M1388 385 L1412 385 L1400 362 Z" class="sym" fill="#ddd"/>
+<path d="M1388 360 H1412" class="sym" stroke-width="2.4"/>
+<text x="1418" y="374" class="ts">1N4001</text>
+<text x="1418" y="388" class="ts">flyback</text>
+<path d="M1300 342 H1330" class="w12"/>
+<path d="M1330 410 H1290 V470 H1570" class="gnd"/>
+<circle cx="1570" cy="470" r="4" class="dot"/>
+
+<!-- ===== BUCK CONVERTER ===== -->
+<rect x="1300" y="520" width="180" height="100" rx="4" class="box"/>
+<text x="1390" y="542" class="t" text-anchor="middle">Buck converter</text>
+<text x="1390" y="558" class="ts" text-anchor="middle">12V → 5V (+ USB port)</text>
+<text x="1474" y="575" class="ts" text-anchor="end">IN+</text>
+<text x="1474" y="603" class="ts" text-anchor="end">IN−</text>
+<text x="1306" y="575" class="ts">5V OUT</text>
+<text x="1306" y="603" class="ts">GND</text>
+<text x="1420" y="614" class="ts" text-anchor="middle">USB</text>
+<!-- 5V to relay VCC -->
+<path d="M1300 570 H1040 V420" class="w5"/>
+<!-- GND to relay GND + Pi GND (common ground) -->
+<path d="M1300 600 H950 V440 H905" class="gnd"/>
+<path d="M1085 600 V420" class="gnd"/>
+<circle cx="1085" cy="600" r="4" class="dot"/>
+<text x="960" y="626" class="ts">common GND (Pi pin 20 ↔ buck ↔ relay)</text>
+
+<!-- ===== ESP32 ===== -->
+<path d="M1420 620 V700" class="usb"/>
+<text x="1428" y="664" class="ts">USB 5V</text>
+<rect x="1320" y="700" width="200" height="270" rx="6" class="box" fill="#f1f5fb"/>
+<text x="1420" y="900" class="tb" text-anchor="middle">ESP32</text>
+<text x="1420" y="918" class="ts" text-anchor="middle">ESPHome · Smart Home (UTeM)</text>
+<text x="1420" y="934" class="ts" text-anchor="middle">192.168.0.79</text>
+<g class="pl">
+  <text x="1330" y="724">3V3</text><text x="1330" y="744">GPIO4</text><text x="1330" y="764">GND</text>
+  <text x="1330" y="804">VIN 5V</text><text x="1330" y="824">GPIO5</text><text x="1330" y="844">GND</text>
+  <text x="1330" y="874">GPIO ?</text>
+</g>
+<!-- DHT22 -->
+<rect x="1100" y="702" width="140" height="70" rx="4" class="box"/>
+<text x="1170" y="726" class="t" text-anchor="middle">DHT22</text>
+<text x="1170" y="742" class="ts" text-anchor="middle">temperature + humidity</text>
+<path d="M1240 720 H1320" class="w33"/><path d="M1240 740 H1320" class="sig"/><path d="M1240 760 H1320" class="gnd"/>
+<!-- PIR -->
+<rect x="1100" y="782" width="140" height="70" rx="4" class="box"/>
+<path d="M1120 840 A14 14 0 0 1 1148 840 Z" class="sym" fill="#eee"/>
+<text x="1185" y="806" class="t" text-anchor="middle">PIR sensor</text>
+<text x="1185" y="822" class="ts" text-anchor="middle">motion · 10 s hold</text>
+<path d="M1240 800 H1320" class="w5"/><path d="M1240 820 H1320" class="sig"/><path d="M1240 840 H1320" class="gnd"/>
+<!-- LED -->
+<rect x="1100" y="862" width="140" height="70" rx="4" class="box"/>
+<path d="M1118 900 L1136 890 L1136 910 Z M1138 888 V912" class="sym" fill="#ffe08a"/>
+<text x="1190" y="886" class="t" text-anchor="middle">Motion LED</text>
+<text x="1190" y="902" class="ts" text-anchor="middle">+ 220 Ω resistor</text>
+<text x="1190" y="918" class="ts" text-anchor="middle">pin to confirm</text>
+<path d="M1240 870 H1320" class="sig"/>
+
+<!-- ===== LEGEND ===== -->
+<rect x="30" y="930" width="560" height="110" rx="6" class="box"/>
+<text x="46" y="952" class="tb">Wire legend</text>
+<path d="M46 972 H86" class="w12"/><text x="94" y="976" class="ts">+12V (solenoid)</text>
+<path d="M200 972 H240" class="w5"/><text x="248" y="976" class="ts">+5V</text>
+<path d="M300 972 H340" class="w33"/><text x="348" y="976" class="ts">+3.3V</text>
+<path d="M420 972 H460" class="gnd"/><text x="468" y="976" class="ts">GND</text>
+<path d="M46 996 H86" class="i2c"/><text x="94" y="1000" class="ts">I2C (SDA/SCL)</text>
+<path d="M200 996 H240" class="sig"/><text x="248" y="1000" class="ts">GPIO signal</text>
+<path d="M340 996 H380" class="usb"/><text x="388" y="1000" class="ts">USB cable</text>
+<path d="M466 996 H506" class="csi"/><text x="514" y="1000" class="ts">CSI</text>
+<path d="M46 1020 H86" class="net"/><text x="94" y="1024" class="ts">Network (WiFi / Tailscale)</text>
+<circle cx="276" cy="1020" r="5" class="pinu"/><text x="288" y="1024" class="ts">GPIO pin in use</text>
+<circle cx="410" cy="1020" r="4" class="dot"/><text x="420" y="1024" class="ts">wire junction</text>
+</svg>

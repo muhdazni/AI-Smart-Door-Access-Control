@@ -1,0 +1,14 @@
+[Unit]
+Description=Door camera stream relay (port 8080 for Home Assistant)
+After=network.target
+
+[Service]
+Type=simple
+User=namiee
+WorkingDirectory=/home/namiee/facial_recognition
+ExecStart=/bin/bash -c 'exec /home/namiee/face-env/bin/python3 -u stream_relay.py > relay.log 2>&1'
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
