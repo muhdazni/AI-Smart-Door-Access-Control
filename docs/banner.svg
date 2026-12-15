@@ -23,8 +23,8 @@
     <path d="M40 40 V25 H55 M140 40 V25 H125 M40 125 V140 H55 M140 125 V140 H125" fill="none" stroke="#38bdf8" stroke-width="4"/>
   </g>
 
-  <text x="320" y="128" font-size="64" font-weight="700" fill="#f8fafc">DoorWatch</text>
-  <text x="322" y="172" font-size="26" fill="#cbd5e1">Smart door lock with face recognition &amp; anti-spoofing</text>
+  <text x="320" y="128" font-size="64" font-weight="700" fill="#f8fafc">AI Smart Door</text>
+  <text x="322" y="172" font-size="26" fill="#cbd5e1">Face recognition access control with anti-spoofing</text>
   <rect x="322" y="196" width="140" height="4" rx="2" fill="url(#acc)"/>
 
   <g font-size="17" fill="#e2e8f0">

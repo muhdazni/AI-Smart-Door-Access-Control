@@ -18,7 +18,7 @@
   .y{fill:#2f855a}.n{fill:#c53030}
 </style>
 <rect width="1200" height="1000" fill="#fff"/>
-<text x="30" y="40" font-size="22" font-weight="bold" fill="#111">DoorWatch – How the door system works</text>
+<text x="30" y="40" font-size="22" font-weight="bold" fill="#111">AI Smart Door Access Control – How it works</text>
 <text x="30" y="62" font-size="13" fill="#333">Face recognition door lock · Raspberry Pi 4</text>
 
 <!-- Start -->

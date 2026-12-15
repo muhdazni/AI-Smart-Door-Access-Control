@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/banner.svg" alt="DoorWatch" width="100%">
+  <img src="docs/banner.svg" alt="AI Smart Door Access Control" width="100%">
 </p>
 
 <p align="center">
@@ -36,7 +36,7 @@
 ## 🔄 How it works
 
 <p align="center">
-  <img src="docs/doorwatch_flowchart.png" alt="Flowchart" width="85%">
+  <img src="docs/flowchart.png" alt="Flowchart" width="85%">
 </p>
 
 ## 🧩 System overview
@@ -58,7 +58,7 @@ flowchart LR
 ## 🔌 Hardware & wiring
 
 <p align="center">
-  <img src="docs/doorwatch_schematic.png" alt="Schematic" width="100%">
+  <img src="docs/schematic.png" alt="Schematic" width="100%">
 </p>
 
 | Part | Connection |
@@ -76,7 +76,7 @@ flowchart LR
 ## 📁 Project structure
 
 ```
-doorwatch-smart-door/
+AI-Smart-Door-Access-Control/
 ├── door_system.py          # main program
 ├── stream_relay.py         # camera stream + clips for Home Assistant (port 8080)
 ├── capture_faces.py        # take face photos into dataset/<name>/

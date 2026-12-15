@@ -24,7 +24,7 @@
 <rect width="1600" height="1060" fill="#fff"/>
 
 <!-- ===== TITLE ===== -->
-<text x="30" y="40" font-size="22" font-weight="bold" fill="#111">DoorWatch – Face Recognition Door Lock &amp; Smart Home</text>
+<text x="30" y="40" font-size="22" font-weight="bold" fill="#111">AI Smart Door Access Control</text>
 <text x="30" y="62" class="t">Schematic diagram · Pi 4 door unit + ESP32 sensors</text>
 
 <!-- ===== HOME ASSISTANT (network) ===== -->
