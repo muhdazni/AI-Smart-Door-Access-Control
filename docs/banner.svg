@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#13294b"/>
+    </linearGradient>
+    <linearGradient id="acc" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#22c55e"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="300" rx="18" fill="url(#bg)"/>
+  <g opacity="0.07" stroke="#ffffff">
+    <path d="M0 60 H1200 M0 120 H1200 M0 180 H1200 M0 240 H1200"/>
+    <path d="M150 0 V300 M300 0 V300 M450 0 V300 M600 0 V300 M750 0 V300 M900 0 V300 M1050 0 V300"/>
+  </g>
+
+  <!-- shield + face icon -->
+  <g transform="translate(95 60)">
+    <path d="M90 0 L170 30 V95 C170 145 135 175 90 190 C45 175 10 145 10 95 V30 Z" fill="none" stroke="url(#acc)" stroke-width="7"/>
+    <circle cx="90" cy="82" r="28" fill="none" stroke="#e2e8f0" stroke-width="6"/>
+    <path d="M48 150 C55 122 125 122 132 150" fill="none" stroke="#e2e8f0" stroke-width="6" stroke-linecap="round"/>
+    <path d="M40 40 V25 H55 M140 40 V25 H125 M40 125 V140 H55 M140 125 V140 H125" fill="none" stroke="#38bdf8" stroke-width="4"/>
+  </g>
+
+  <text x="320" y="128" font-size="64" font-weight="700" fill="#f8fafc">DoorWatch</text>
+  <text x="322" y="172" font-size="26" fill="#cbd5e1">Smart door lock with face recognition &amp; anti-spoofing</text>
+  <rect x="322" y="196" width="140" height="4" rx="2" fill="url(#acc)"/>
+
+  <g font-size="17" fill="#e2e8f0">
+    <rect x="322" y="220" width="150" height="34" rx="17" fill="#1e3a5f"/>
+    <text x="397" y="243" text-anchor="middle">Raspberry Pi 4</text>
+    <rect x="484" y="220" width="170" height="34" rx="17" fill="#1e3a5f"/>
+    <text x="569" y="243" text-anchor="middle">Face Recognition</text>
+    <rect x="666" y="220" width="140" height="34" rx="17" fill="#1e3a5f"/>
+    <text x="736" y="243" text-anchor="middle">Anti-Spoof</text>
+    <rect x="818" y="220" width="180" height="34" rx="17" fill="#1e3a5f"/>
+    <text x="908" y="243" text-anchor="middle">Home Assistant</text>
+  </g>
+</svg>
